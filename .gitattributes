@@ -1,4 +1,4 @@
-*.bat text eol=crlf
+*.bat -text
 *.ico binary
 *.icns binary
 *.webp binary
