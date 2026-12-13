@@ -1,0 +1,42 @@
+.env
+.env.*
+!.env.example
+ .env
+
+.DS_Store
+.claude/
+.claude-flow/
+dist/
+*.zip
+mac/bin/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+database/*.sqlite
+database/*.sqlite-*
+database/*.log
+database/brain-edits.mine.json
+database/brain-edits.tasks.json
+database/brain-edits.vault.json
+database/todo.txt
+
+uploads/
+NeuroOS.app/
+*.png
+*.jpg
+*.jpeg
+
+# the pictures and videos in the README
+!media/*.jpg
+!media/*.webp
+!media/*.mp4
+
+# your own list of addresses
+*endpoi*
+
+# nobody's brain belongs in the project
+database/

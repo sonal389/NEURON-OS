@@ -1,0 +1,30 @@
+NeuroOS
+
+WINDOWS 10 or 11
+1. Right-click the zip file and choose "Extract All".
+2. Open the new folder and double-click "NeuroOS.exe".
+3. If Windows says it protected your PC, choose "More info", then "Run anyway".
+There is nothing else to install. Close the NeuroOS window to stop it.
+
+MAC
+1. Double-click the zip file, then open the new folder.
+2. Right-click "Start NeuroOS.command" and choose "Open".
+3. If it asks for Node.js, install it from nodejs.org and start again.
+For the full Mac app, with search by meaning and reading words in pictures, open
+Terminal in this folder and run:  mac/build.sh
+
+LINUX
+Open a terminal in the folder and run:  bash start-neuroos.sh
+
+YOUR BRAIN
+This copy starts empty. To bring your brain from another computer, close NeuroOS
+on both, then copy the folders "database" and "uploads" from the old NeuroOS
+folder into this one. Your keys are in the file ".env".
+On Windows, put them next to NeuroOS.exe. Without them it keeps your brain in
+%LOCALAPPDATA%\NeuroOS (paste that into the address bar of a folder).
+
+WHAT IS DIFFERENT IN THIS COPY
+- Search goes by words, not by meaning.
+- Words inside pictures and scanned PDFs are not read.
+- Spotify opens the right song, and you press play there.
+- Apple Shortcuts are not available.

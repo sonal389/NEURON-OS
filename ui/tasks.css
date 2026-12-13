@@ -1,0 +1,55 @@
+/* NeuroOS 2.8: the Task Manager, the menu on a task, and the two modes in Settings */
+
+/* ── one thing at a time: the chart, or the folders ── */
+.tb-bar { position: fixed; z-index: 27; top: var(--tb-h); left: var(--sb-w); right: calc(var(--ws-w) + var(--gap) * 2); height: var(--ch-h); display: flex; align-items: center; gap: 14px; padding: 0 14px; } body.ws-collapsed .tb-bar { right: 0; }
+body.space-tasks .lensbar { display: none; } body.intro .tb-bar, body.intro .tb, body.only-brain .tb-bar { opacity: 0; pointer-events: none; }
+.tb-add { flex: 0 1 440px; min-width: 0; display: flex; align-items: center; height: 38px; padding: 0 4px 0 15px; border-radius: 19px; background: rgba(10, 11, 30, .85); border: 1px solid rgba(139, 124, 255, .34); } .tb-add:focus-within { border-color: #8B7CFF; }
+.tb-add input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 13.5px; } .tb-add input::placeholder { color: var(--text3); }
+.tb-add button { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #fff; background: var(--btn); } .tb-add svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.tb-sum { margin-left: auto; white-space: nowrap; color: var(--text2); font-size: 13px; font-variant-numeric: tabular-nums; }
+body.tasks-folders .stage, body.tasks-folders .timeline { visibility: hidden; pointer-events: none; } body.tasks-folders .toasts { visibility: visible; top: auto; bottom: 26px; } body.tasks-folders .stage { z-index: 12; } body.tasks-folders .toast { pointer-events: auto; } body.tasks-folders .sidebar { bottom: 0; } body.tasks-folders .workspace { bottom: var(--gap); }
+.tb { position: fixed; z-index: 2; left: var(--sb-w); right: calc(var(--ws-w) + var(--gap) * 2); top: calc(var(--tb-h) + var(--ch-h)); bottom: 0; padding: 22px 26px 34px; display: none; perspective: 1500px; perspective-origin: 50% 40%; } body.ws-collapsed .tb { right: 0; } body.tasks-folders .tb { display: block; }
+.tb-in { height: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+
+/* ── a folder: the back, the tasks in it, and the flap in front ── */
+.tf { --b1: #4A3FA8; --b2: #2A2368; --f1: #7C6BF5; --f2: #5340CC; position: relative; min-height: 0; max-height: 640px; display: flex; flex-direction: column; padding: 34px 14px 0; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.tf-later { --b1: #8A5A14; --b2: #4D310A; --f1: #E9A23B; --f2: #B97613; } .tf-done { --b1: #1D6B45; --b2: #0E3B26; --f1: #35B777; --f2: #1B8552; }
+.tf.over { transform: translateZ(44px) scale(1.015); }
+.tf-back { position: absolute; inset: 14px 0 0; border-radius: 6px 20px 20px 20px; background: linear-gradient(180deg, var(--b1), var(--b2)); box-shadow: 0 40px 60px -30px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .22); transform: translateZ(-26px); }
+.tf-back::before { content: ''; position: absolute; left: 0; top: -15px; width: 44%; height: 30px; border-radius: 14px 16px 0 0; background: var(--b1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.tf-list { position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 26px; }
+.tf-none { display: none; position: absolute; left: 0; right: 0; top: 34%; text-align: center; color: rgba(255, 255, 255, .72); font-size: 13.5px; } .tf.empty .tf-none { display: block; }
+.tf-front { position: relative; flex-shrink: 0; height: 92px; margin: -16px -14px 0; padding: 0 20px 17px; display: flex; align-items: flex-end; justify-content: space-between; border-radius: 16px 16px 20px 20px; color: #fff; background: linear-gradient(180deg, var(--f1), var(--f2)); box-shadow: 0 -14px 26px -8px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .4); transform-origin: 50% 100%; transform: translateZ(30px) rotateX(-13deg); transition: transform .5s cubic-bezier(.2, .9, .2, 1); pointer-events: none; }
+.tf:hover .tf-front { transform: translateZ(30px) rotateX(-24deg); } .tf.over .tf-front { transform: translateZ(30px) rotateX(-38deg); }
+.tf-front b { font: 650 19px/1 var(--display); letter-spacing: -.01em; } .tf-front span { font-size: 12.5px; line-height: 1.2; opacity: .9; }
+
+/* ── a task: a slip of paper in the folder ── */
+.tc { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 12px 7px 10px; flex-shrink: 0; border-radius: 12px; background: #F8F7FF; color: #1B1742; box-shadow: 0 1px 0 #fff inset, 0 5px 12px -5px rgba(0, 0, 0, .5); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: box-shadow .2s, translate .2s; } .tc:hover { translate: 0 -2px; box-shadow: 0 1px 0 #fff inset, 0 12px 20px -8px rgba(0, 0, 0, .6); }
+.tc.new { animation: tcIn .5s cubic-bezier(.2, .9, .2, 1.1); } @keyframes tcIn { from { opacity: 0; transform: translateY(60px) scale(.9); } } .tc.held { opacity: .25; } .tc.ghost { position: fixed; z-index: 600; cursor: grabbing; pointer-events: none; box-shadow: 0 30px 50px -14px rgba(0, 0, 0, .7); }
+.tc-tick { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; border: 2px solid #8577F0; } .tc-tick:hover { background: rgba(124, 107, 245, .2); } .tc-tick svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.tc-t { flex: 1; min-width: 0; text-align: left; font-size: 14px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; } .tc em { font-style: normal; font-size: 12px; font-weight: 600; white-space: nowrap; color: #5340CC; } .tc.past em { color: #C22349; }
+.tf-later .tc-tick { border-color: #C9831B; } .tf-later .tc em { color: #8A560C; } .tf-done .tc-tick { background: #22A35F; border-color: #22A35F; } .tf-done .tc-tick svg { opacity: 1; } .tf-done .tc-t { color: #5F6B78; text-decoration: line-through; } .tf-done .tc em { color: #5F6B78; }
+.tc-edit { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border-radius: 9px; border: 1.5px solid #7C6BF5; outline: none; background: #fff; color: #1B1742; font-size: 14px; } .tc-edit.loose { position: fixed; z-index: 700; width: 260px; height: 40px; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .6); }
+@media (max-width: 1180px) { .tb { padding: 16px 12px 24px; } .tb-in { gap: 12px; } .tf { padding: 34px 8px 0; } .tf-front { margin: -16px -8px 0; padding: 0 13px 15px; } .tf-front b { font-size: 16px; } .tb-sum { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tb-in, .tf, .tf-front, .tc { transform: none !important; transition: none; animation: none; } }
+
+/* ── the menu on a task, and the stalk mode button ── */
+.viewctl #v-stalk.on { color: #fff; background: rgba(124, 92, 255, .45); box-shadow: inset 0 0 0 1px rgba(167, 150, 255, .7); }
+.td-menu { position: fixed; z-index: 700; min-width: 180px; padding: 6px; border-radius: 16px; background: rgba(16, 15, 44, .96); border: 1px solid rgba(167, 150, 255, .45); box-shadow: 0 18px 50px -10px rgba(0, 0, 0, .7), 0 0 30px -8px rgba(124, 92, 255, .6); opacity: 0; transform: translateY(6px) scale(.96); transition: opacity .16s, transform .22s var(--spring, ease); }
+.td-menu.in { opacity: 1; transform: none; }
+.td-menu .tm-h { padding: 6px 10px 8px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: #8285AC; }
+.td-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: #F5F5FF; font: inherit; font-size: 13.5px; cursor: pointer; text-align: left; }
+.td-menu button i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; background: rgba(139, 124, 255, .18); }
+.td-menu button:hover, .td-menu button.hot { background: rgba(139, 124, 255, .18); }
+.td-menu button.ok i { background: rgba(74, 222, 128, .25); color: #4ADE80; } .td-menu button.lat i { background: rgba(251, 191, 36, .25); color: #FBBF24; }
+.td-menu button.del i { background: rgba(244, 63, 94, .2); color: #fb7185; } .td-menu button.del { color: #fda4af; }
+.td-menu button.now { box-shadow: inset 0 0 0 1px rgba(167, 150, 255, .5); }
+.td-menu .tm-sep { height: 1px; margin: 4px 6px; background: rgba(139, 124, 255, .2); }
+
+/* the two modes, in Settings */
+.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.look-t { display: grid; gap: 2px; padding: 10px 10px 12px; border-radius: 16px; text-align: left; border: 1px solid var(--border); background: rgba(139, 124, 255, .07); }
+.look-t:hover { border-color: var(--border-strong); } .look-t.on { border-color: #8B7CFF; box-shadow: 0 0 0 2px rgba(139, 124, 255, .35); }
+.look-t b { font: 600 14px var(--display); padding-left: 3px; } .look-t span { font-size: 12px; color: var(--text2); padding-left: 3px; }
+.look-dark i { background: radial-gradient(circle at 38% 50%, #2A1F7A, #05060F 70%); } .look-dark i u { background: #1C1B45; } .look-dark i u:nth-child(2) { background: radial-gradient(circle at 35% 30%, #C4B5FD, #6D4DF5); box-shadow: 0 0 14px #7C5CFF; }
+.look-light i { background: radial-gradient(circle at 38% 50%, #D9D3FF, #F3F3FD 70%); } .look-light i u { background: #fff; box-shadow: 0 1px 5px rgba(62, 50, 140, .2); } .look-light i u:nth-child(2) { background: radial-gradient(circle at 35% 30%, #C4B5FD, #6D4DF5); }

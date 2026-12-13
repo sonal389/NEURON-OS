@@ -1,0 +1,19 @@
+
+/* ═════════ by hand (ui/light.hand.css) ═════════ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F3F3FD; --glass: rgba(255, 255, 255, .82); --glass-strong: rgba(255, 255, 255, .97); --panel: rgba(255, 255, 255, .86);
+  --border: rgba(92, 78, 190, .18); --border-strong: rgba(108, 84, 240, .42);
+  --text: #18153C; --text2: #4F4B78; --text3: #6F6B99; --accent: #5B3DF0; --violet: #7C3AED; --green: #15803D; --mc: #7C3AED;
+  --edge: 0 0 0 1px rgba(91, 61, 240, .5), 0 6px 18px -6px rgba(91, 61, 240, .55);
+}
+html[data-theme="light"].turning * { transition: background-color .35s, color .35s, border-color .35s !important; }
+[data-theme="light"] body { background: radial-gradient(900px 600px at 92% 0%, rgba(160, 145, 255, .28), transparent 65%), radial-gradient(800px 560px at 0% 100%, rgba(232, 160, 255, .22), transparent 65%), var(--bg); }
+[data-theme="light"] .u-b, [data-theme="light"] .u-b * { color: #fff; }
+[data-theme="light"] .u-b { background: linear-gradient(135deg, #6D4DF5, #5538D8); }
+[data-theme="light"] .u-b em { color: rgba(255, 255, 255, .8); }
+/* charts and diagrams are drawn with their own colours */
+[data-theme="light"] svg text[fill="#E4E4E7"] { fill: #18153C; } [data-theme="light"] svg text[fill="#A1A1AA"] { fill: #4F4B78; } [data-theme="light"] svg text[fill="#6B6B76"] { fill: #6F6B99; }
+[data-theme="light"] svg [stroke="#0E1019"] { stroke: #fff; } [data-theme="light"] svg [stroke="rgba(255,255,255,0.07)"] { stroke: rgba(62, 50, 140, .12); } [data-theme="light"] svg [stroke="rgba(255,255,255,0.16)"], [data-theme="light"] svg [stroke="rgba(255,255,255,0.22)"] { stroke: rgba(62, 50, 140, .3); }
+[data-theme="light"] .mermaid-wrap { background: #12122E; border-radius: 14px; }
+[data-theme="light"] .nicon, [data-theme="light"] .chip svg { color: color-mix(in srgb, var(--c) 62%, #14102E); }
